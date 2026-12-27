@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-base: #0F1115;
+    --bg-panel: #161920;
+    --bg-hover: #1E222B;
+    --border-subtle: #262B36;
+    --text-primary: #E6E8EC;
+    --text-secondary: #9AA3B2;
+    --text-muted: #6C7585;
+    --status-emerald: #2E9E6B;
+    --status-amber: #D99B26;
+    --status-crimson: #D14D56;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: #262B36;
+  }
+
+  html,
+  body {
+    background-color: #0F1115;
+    color: #E6E8EC;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    scrollbar-color: #3A4252 #12151C;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9AA3B2;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Native <dialog> top-layer scroll containment & dark-graphite backdrop */
+  dialog.hl-dialog {
+    background-color: #161920;
+    color: #E6E8EC;
+    border: 1px solid #262B36;
+    border-radius: 12px;
+    padding: 0;
+    margin: auto;
+    max-height: calc(100dvh - 32px);
+    max-width: calc(100vw - 32px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+
+  dialog.hl-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.hl-dialog::backdrop {
+    background-color: rgba(8, 10, 14, 0.76);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Native <input type="range"> calibrated graphite slider */
+input[type='range'].hl-slider {
+  --slider-track-size: 4px;
+  --slider-thumb-size: 14px;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 999px;
+  --slider-track-color: #262B36;
+  --slider-fill-color: #9AA3B2;
+  --slider-thumb-color: #E6E8EC;
+  --slider-progress: 50%;
+
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].hl-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+input[type='range'].hl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #0F1115;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].hl-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+input[type='range'].hl-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type='range'].hl-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type='range'].hl-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #0F1115;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+input[type='range'].hl-slider:focus-visible {
+  outline: 2px solid #9AA3B2;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Crisp print-ready Hiring Manager Report stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  dialog.hl-report-dialog,
+  dialog.hl-report-dialog > div {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  dialog.hl-report-dialog::backdrop {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border-color: #D1D5DB !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  .print-card {
+    background: #F9FAFB !important;
+    color: #111827 !important;
+    border: 1px solid #D1D5DB !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-muted {
+    color: #4B5563 !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+}
